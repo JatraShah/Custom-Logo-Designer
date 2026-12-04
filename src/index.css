@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Global Resets & Base Typography */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: theme("fontFamily.brand");
+    background-color: #ffffff;
+    color: theme("colors.brand.primary");
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Reusable Layout & Heading Patterns */
+@layer components {
+  .brand-container {
+    margin-inline: auto;
+    width: calc(100% - 40px);
+  }
+
+  @media (width >= 48rem) {
+    .brand-container {
+      width: min(1432px, 74.5833vw);
+    }
+  }
+
+  .brand-section-anchor {
+    scroll-margin-top: theme("spacing.nav-offset");
+  }
+
+  @media (width >= 64rem) {
+    .brand-section-anchor {
+      scroll-margin-top: theme("spacing.nav-offset-lg");
+    }
+  }
+
+  .brand-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(6px, 0.52vw, 10px);
+    font-family: theme("fontFamily.brand");
+    font-size: clamp(12px, 0.9375vw, 18px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .brand-section-heading {
+    margin-top: clamp(10px, 0.8vw, 16px);
+    margin-bottom: 0;
+    font-family: theme("fontFamily.brand");
+    font-size: clamp(30px, 3.3854vw, 65px);
+    font-weight: 600;
+    line-height: clamp(30px, 3.0729vw, 59px);
+    letter-spacing: 0;
+  }
+}
